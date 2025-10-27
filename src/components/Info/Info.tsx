@@ -1,5 +1,6 @@
+
 "use client";
-import React, { use, useState } from 'react';
+import React, { useState } from 'react';
 
 const Info = () => {
   const [openSection, setOpenSection] = useState(null);
@@ -80,7 +81,8 @@ const Info = () => {
 
   return (
     <div id='info' className="flex justify-center items-center py-16 px-4">
-      <div className="w-full max-w-2xl bg-white p-6 rounded-lg shadow-md">
+      {/* Usando el efecto de profundidad "Elevado" (shadow-2xl) */}
+      <div className="w-full max-w-2xl border-2 border-gray-100 p-6 rounded-xl shadow-2xl bg-white">
 
         <div className="flex items-start mb-8">
           <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-100 text-green-700 mr-4">
@@ -111,7 +113,7 @@ const Info = () => {
                   <span className="text-gray-700 font-medium">{section.title}</span>
                 </div>
                 <svg
-                  className={`w-5 h-5 text-gray-400 transform transition-transform duration-200 ${openSection === section.id ? 'rotate-180' : ''}`}
+                  className={`w-5 h-5 text-gray-400 transform transition-transform duration-300 ${openSection === section.id ? 'rotate-180' : ''}`}
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -121,11 +123,17 @@ const Info = () => {
                 </svg>
               </button>
 
-              {openSection === section.id && (
-                <div className="px-5 py-3 bg-gray-50 border-t border-gray-200 text-gray-700 text-sm">
+              {/* Contenedor animado del contenido */}
+              <div
+                className={`
+                  transition-all duration-1000 ease-in-out overflow-hidden
+                  ${openSection === section.id ? 'max-h-96 border-t border-gray-200' : 'max-h-0'}
+                `}
+              >
+                <div className="px-5 py-3 bg-gray-50 text-gray-700 text-sm">
                   {section.content}
                 </div>
-              )}
+              </div>
             </div>
           ))}
         </div>

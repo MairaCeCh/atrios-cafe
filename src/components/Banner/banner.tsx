@@ -30,7 +30,7 @@ const Banner = () => {
   <h4 className={`${dancing.className} absolute top-[60%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 text-white 
                  text-5xl font-display font-bold tracking-wider 
                  drop-shadow-lg whitespace-nowrap`}>
-    El verdadero café de autor
+    Café de autor
   </h4>
 
   {/* BOTÓN */}
